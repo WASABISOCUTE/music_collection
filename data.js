@@ -15820,5 +15820,123 @@ nAng hArLie son' nEYar`,
         context: '魔法少女ノ魔女裁判', desc: '⚖審問開始⚖',
         date: 'NOV 2026', ytId: 'iXjR91FkiI4', start: 0,
         lyrics: `(Instrumental - No Lyrics)`,
-    }
+    },
+    {
+        chapter: 4,
+        title: '愛の残滓', artist: '藍月なくる',
+        context: '魔法少女ノ魔女裁判', desc: 'Act 2 Chp 6 Bad End',
+        date: 'NOV 2026', ytId: '-F3NV1ls41c', start: 0,
+        lyrics: `擦り切れた夢は幾度
+錆びてなお愛おしい
+遠くまで来たんだね
+これでもう大丈夫
+
+真っ赤な愛の残滓を
+疑わないでよ狂気と
+すべては享楽? 衝動?
+胸をよぎるは悔恨?
+違う きっと正せる
+
+壊して壊して
+罪をそそいで
+殺めて殺めて
+あなたを救う
+赦して許して
+罪をそそいで
+悼んで痛んで
+それでも願う
+
+頭蓋のなか唆る声が
+消せなくて狂おしい
+許さない明渡さない
+そんなもの間違い
+
+真っ赤な愛の残滓の
+切先で解き放つ希望
+在り得た筈の未来も
+かつて歩んだ過去も
+いらない 今を導く
+
+選んで選んで
+罪をおかして
+歪んで歪んで
+もう戻れない
+返って還って
+罪をおかして
+巡って廻って
+何処に堕ちる
+
+真っ赤な愛の残滓を
+疑わないでよ狂気と
+すべては享楽? 衝動?
+胸をよぎるは悔恨?
+違う きっと正せる
+
+壊して壊して
+罪をそそいで
+殺めて殺めて
+あなたを救う
+赦して許して
+罪をそそいで
+悼んで痛んで
+それでも願う
+
+次は正せる`,
+        lyrics_rom:`surikireta yume wa ikudo
+sabite nao itooshii
+tooku made kita nda ne
+kore demo mou daijoubu
+
+makka na ai no zanshi o
+utagawanaide yo kyouki to
+subete wa kyouraku? shoudou?
+mune o yogiru wa kaikon?
+chigau kitto tadaseru
+
+kowashite kowashite
+tsumi o sosoide
+ayamete ayamete
+anata o sukuu
+yurushite yurushite
+tsumi o sosoide
+itande itande
+sore demo negau
+
+atama no naka sosoru koe ga
+kesenakute kuruoshii
+yurusanai akewatasanai
+sonna mono machigai
+
+makkana ai no zanshi no
+kissaki de tokihanatsu kibou
+arieta hazu no mirai mo
+katsute ayunda kako mo
+iranai ima o michibiku
+
+erande erande
+tsumi o okashite
+yugande yugande
+mou modorenai
+kaette kaette
+tsumi o okashite
+megutte megutte
+doko ni ochiru
+
+makkana ai no zanshi o
+utagawanaide yo kyouki to
+subete wa kyouraku? shoudou?
+mune o yogiru wa kaikon?
+chigau kitto tadaseru
+
+kowashite kowashite
+tsumi o sosoide
+ayamete ayamete
+anata o sukuu
+yurushite yurushite
+tsumi o sosoide
+itande itande
+sore demo negau
+
+tsugi wa tadaseru`
+    },
 ];
