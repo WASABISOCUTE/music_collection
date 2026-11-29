@@ -15943,7 +15943,7 @@ tsugi wa tadaseru`
         chapter: 4,
         title: '栀忆', artist: '林祖荀/沈文申/林恩/黄佳仪',
         context: '宽柔中学至达城分校第二届高中毕业典礼', desc: '',
-        date: 'NOV 2026', ytId: 'cLQqWJCzTuY', start: 0,
+        date: 'NOV 2026', ytId: 'KEVlOggxl30', start: 0,
         lyrics: `[00:05.90]就算未来会有风浪 记得此刻模样
 [00:13.27]这是我们 最闪亮的勋章
 [00:19.51]
