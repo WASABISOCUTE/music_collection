@@ -1995,7 +1995,7 @@ By my hand`,
             [01:45.586] いくつもの線は円になって
             [01:48.791] 全て繋げてく どこにだって (ah…)
 `,
-        lyrics_rom:`katachi no nai kimochi wasurenai you ni
+        lyrics_rom: `katachi no nai kimochi wasurenai you ni
 kimari kitta reiauto wo keshita
 futo kuchi zusanda fureezu wo tsukamaete
 mune ni himeta kotoba nose sora ni toki hanatsu no
@@ -2021,7 +2021,7 @@ subete tsunageteku doko ni datte (ah...)`
         title: 'アイディスマイル', artist: '25時、ナイトコードで。',
         context: 'Game - Hatsune Miku: Colourful Stage!', desc: '',
         date: 'DEC 2024', ytId: 'JTOM6fuXptg', start: 0,
-        lyrics:`交わる　線と線
+        lyrics: `交わる　線と線
 着飾る　大好きな　アレコレソレ
 そう　いつだって
 譲れないアイデンティティ
@@ -2068,7 +2068,7 @@ subete tsunageteku doko ni datte (ah...)`
 こうやって繋いでいられるなら
 
 いたい　いたいの　どっちだ`,
-        lyrics_rom:`majiwaru sen to sen
+        lyrics_rom: `majiwaru sen to sen
 kikazaru daisukina are kore sore
 sou itsudatte
 yuzurenai aidentiti
@@ -2166,7 +2166,7 @@ itai itai no docchi da`
             [02:39.063] 探していた答えだって 未来みたいに手の中に
             [02:43.574] あった
                 `,
-        lyrics_rom:`hyoujun hensa inai no jinsei
+        lyrics_rom: `hyoujun hensa inai no jinsei
 hyoujou koroshite kusatta hinsei
 hora hora kizukeba mata
 tada tada sugiyuku hibi
@@ -2300,7 +2300,7 @@ wow...こんなセカイとバイバイバイバイ
 wow...滲む想いなぞって描いた
 wow...夢の形笑っていた
 `,
-        lyrics_rom:`
+        lyrics_rom: `
 sainou nante nai kara koko de isshou naite iru ndaro
 me ni utsutta keshiki no aosa ga urayamashiku omotte ita
 rokata ni korogaru jinsei asufaruto no ondo sagatteru
@@ -2572,7 +2572,7 @@ wow... yume no katachi waratte ita`
             [02:38.31]不安ばっか知っていた あの日のボクらが
             [02:41.88]この街で僕らになれますように
 `,
-        lyrics_rom:`fuan bakka shittenda ame ga furisou na hi
+        lyrics_rom: `fuan bakka shittenda ame ga furisou na hi
 kaze no nioi de wakaru kara
 dare datte kizuitenda boku ni wa muri dato
 soredemo agaite wa koronda
@@ -2747,7 +2747,7 @@ kono machi de bokura ni naremasu you ni`
             [03:47.974] はじまる未知と―
             [04:03.726] 終わらない未知で―
 `,
-        lyrics_rom:`hikari, mirai ai no uta ou
+        lyrics_rom: `hikari, mirai ai no uta ou
 ukai, deai hajimemashite
 tou kara mata ne butai no ura
 sou tsuzuite yuku michi no
@@ -2954,7 +2954,7 @@ owaranai michi de―`
 [03:59.42]Push 'em way back, take that
 [04:00.86]They don't even really let ya take a gallon to the neck
 [04:02.22]Got me feeling like a boss 'cuz I'm laid back`,
-        lyrics_rom:`
+        lyrics_rom: `
 
 naa genki? choushi wa dou dai?
 aa mou ne sou iu no yametan da
@@ -3118,7 +3118,7 @@ Got me feeling like a boss 'cuz I'm laid back`,
 [03:19.31] 無邪気に 踊っていたかった
 [03:22.27] 人生
 `,
-        lyrics_rom:`"Oh my God"
+        lyrics_rom: `"Oh my God"
 ai no netabare "wakare"ppoi na
 jinsei no netabare "shinu"ppoi na
 nani sore imi shinde kakkoii jan...
@@ -3279,7 +3279,7 @@ mujaki ni odotte itakatta jinsei`
 [03:30.675] 『ズキズキ…』
 [03:33.831] 『ズキ』
 `,
-        lyrics_rom:`tsukaifurushita jibun no namae ni
+        lyrics_rom: `tsukaifurushita jibun no namae ni
 aete kicchu na rubi wo futte
 kouketsu wo uchi makaseru kurai ni
 osoroshiku naru hone no zui made
@@ -3360,7 +3360,7 @@ zuki`
         title: 'キャットラビング', artist: '25時、ナイトコードで。',
         context: '', desc: '',
         date: 'APR 2025', ytId: '8HW6tgNMGj8', start: 0,
-        lyrics:`痛いことは嫌いですが
+        lyrics: `痛いことは嫌いですが
 君の手の平は嫌いじゃない
 言葉は飴玉みたいに
 甘く広がってココロ満たす
@@ -3418,7 +3418,7 @@ Gimme Gimme Love me, my darling
 今日だってちゃんとお膝で 大人しく
 にゃんってお好きなように
 完全淘汰して`,
-        lyrics_rom:`itai koto wa kirai desu ga
+        lyrics_rom: `itai koto wa kirai desu ga
 kimi no tenohira wa kirai janai
 kotoba wa amedama mitai ni
 amaku hirogatte kokoro mitasu
@@ -3543,7 +3543,7 @@ kanzen touta shite`
 [03:08.34]答えは音の中。
 
 [03:11.93]そして、あたしの中。`,
-        lyrics_rom:`ajike no nai yoru ni toketa yuki ga,
+        lyrics_rom: `ajike no nai yoru ni toketa yuki ga,
 kotoba wo karasu no wa naze?
 tsutawaranai omoi dake ga kokoro somete,
 kanashimi ni oboreta you na,
@@ -3649,7 +3649,7 @@ soshite, atashi no naka.`
             [03:09.316] 天地自然の理すら覆す絆だと
             [03:14.383] きっと 結末は 幸せだ
 `,
-        lyrics_rom:`natsu no atsusa mo minna no omoi mo
+        lyrics_rom: `natsu no atsusa mo minna no omoi mo
 itsuka wa yokaze ni fukarete mou
 mae ni shika susumenai to shitta kara
 (kirei na) karenaide otosanaide
@@ -3825,7 +3825,7 @@ kitto ketsumatsu wa shiawase da`
 [03:31.805] 違う景色 同じ模様の
 [03:35.466] 答え合わせ
         `,
-        lyrics_rom:`watashi wa dare
+        lyrics_rom: `watashi wa dare
 anata no aware
 yozora no naka de namae wo nakushite
 uneri no nai
@@ -3959,7 +3959,7 @@ kotaeawase`
             [01:58.29] 私の 証と
             [02:01.53] 暖かな D/N/A
 `,
-        lyrics_rom:`
+        lyrics_rom: `
 koishi wo takaku takaku tsumiagete wa
 fukisarasu kokoro wa yuugure
 itsuka mitsukaru to mada mitsukaru to
@@ -4051,7 +4051,7 @@ atatakana D/N/A`
 [02:28.259] 暗闇(クロ)マミレ理性 嫌 嫌 嫌
 [02:30.80] 今 今 今 嫌 嫌 嫌 嫌 嫌 嫌 嫌 嫌 嫌
 `,
-        lyrics_rom:`maigo maigo mattadanaka saa
+        lyrics_rom: `maigo maigo mattadanaka saa
 papapara paranooi"a"
 giko giko mai kokoro sen tei
 papapara paranooi"a"
@@ -4417,7 +4417,7 @@ iyaiyaiyaiyaiyaiyaiyaiyaiya`
 [03:51.20] キミと見たいセカイへ
 [03:58.44] キミと見たいセカイへ
         `,
-        lyrics_rom:`
+        lyrics_rom: `
 zutto sagashitetan da yo
 tokubetsu datte ieru basho
 nande boku wo eranda no
@@ -4522,7 +4522,7 @@ kimi to mitai sekai e`
 [02:13.259] それぞれの愛が暖かな場所がある
 [02:19.189] 痛い
         `,
-        lyrics_rom:`kyomuppoi nanka mou dame mitai
+        lyrics_rom: `kyomuppoi nanka mou dame mitai
 mou barabara desu  karakara desu
 kudannai hontou mou baka mitai
 mou torikomitai shizukana sekai
@@ -4668,7 +4668,7 @@ There will be hope
 We pray for a journey through the stars
 Let your light guide us
 I'll journey with you to the end (There will be hope)`,
-        trans_source_en:`Official`
+        trans_source_en: `Official`
     },
     {
         chapter: 3,
@@ -4995,7 +4995,7 @@ sekai wo buchinuite`,
 [02:51.21] 歌声響かせれば No doubt
 [02:54.729] 扉は放たれた
 `,
-        lyrics_rom:`eikan no saki made zenkai de habatake
+        lyrics_rom: `eikan no saki made zenkai de habatake
 iza yukou! utagoe hibikasereba No doubt
 tobira wa hanatareta
 shousoukan datte toki ni norikonashite
@@ -5175,7 +5175,7 @@ tobira wa hanatareta`
 [03:31.93]その手で深くへ
 [03:34.53]余す事も無く
         `,
-        lyrics_rom:`sabishikute nemurenu hibi mo
+        lyrics_rom: `sabishikute nemurenu hibi mo
 konya atari, sayonara dekiru ki ga suru
 mune no takanari
 
@@ -15882,7 +15882,7 @@ nAng hArLie son' nEYar`,
 [03:10.51]それでも願う
 [03:13.25]
 [03:21.74]次は正せる`,
-        lyrics_rom:`surikireta yume wa ikudo
+        lyrics_rom: `surikireta yume wa ikudo
 sabite nao itooshii
 tooku made kita nda ne
 kore demo mou daijoubu
