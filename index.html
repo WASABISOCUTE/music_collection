@@ -132,7 +132,11 @@
                 <div class="np-track-details">
                     <div>
                         <div class="np-title" id="np-title">Track Title</div>
-                        <div class="np-artist" id="np-artist">Artist Name</div>
+                        <div class="np-artist-row">
+                            <div class="np-artist" id="np-artist">Artist Name</div>
+                            <span class="badge badge-inst np-inst-badge" id="np-inst-badge" style="display: none;"><i
+                                    class="fa-solid fa-music"></i> Instrumental</span>
+                        </div>
                     </div>
                     <div style="display: flex; gap: 12px; align-items: center;">
                         <button class="btn-options" id="btn-toggle-pron" onclick="togglePronunciationSetting(event)">
@@ -321,7 +325,10 @@
                 }
 
                 const coverUrl = `https://img.youtube.com/vi/${track.ytId}/hqdefault.jpg`;
-                const badgeHTML = (activeConfig.showContext && track.context) ? `<span class="badge"><span class="badge-text marquee-target">${track.context}</span></span>` : '';
+                const isInstrumental = track.inst === true;
+                const instBadgeHTML = isInstrumental ? `<span class="badge badge-inst"><i class="fa-solid fa-music"></i> Instrumental</span>` : '';
+                const contextBadgeHTML = (activeConfig.showContext && track.context) ? `<span class="badge"><span class="badge-text marquee-target">${track.context}</span></span>` : '';
+                const badgeHTML = [instBadgeHTML, contextBadgeHTML].filter(Boolean).join('');
                 const dateHTML = (activeConfig.showDate && track.date) ? `<span>${track.date}</span>` : '';
 
                 const cardHTML = `
@@ -492,20 +499,96 @@
         let realVisualizerRafId = null;
         let isRealVisualizerActive = false;
 
-        const VIS_BAR_COUNT = 16;
+        const VIS_BAR_COUNT = 24;
+        const VIS_MIN_FREQ = 35;
+        const VIS_MAX_FREQ = 16000;
         const peakHeights = new Array(VIS_BAR_COUNT).fill(0);
         const peakDropSpeeds = new Array(VIS_BAR_COUNT).fill(0);
+        const peakHoldTimers = new Array(VIS_BAR_COUNT).fill(0);
         const currentBarHeights = new Array(VIS_BAR_COUNT).fill(0);
 
-        const binRanges = [];
-        const minBin = 1;
-        const maxBin = 1000;
-        const logMin = Math.log(minBin);
-        const logMax = Math.log(maxBin);
-        for (let i = 0; i < VIS_BAR_COUNT; i++) {
-            const start = Math.exp(logMin + (i / VIS_BAR_COUNT) * (logMax - logMin));
-            const end = Math.exp(logMin + ((i + 1) / VIS_BAR_COUNT) * (logMax - logMin));
-            binRanges.push([Math.floor(start), Math.max(Math.floor(start) + 1, Math.ceil(end))]);
+        let freqDbBuffer = null;
+        let cachedFilterKey = '';
+        let bandFilters = [];
+        let agcRefDb = -24;
+        let lastVisTime = 0;
+
+        function resetVisualizerState() {
+            peakHeights.fill(0);
+            peakDropSpeeds.fill(0);
+            peakHoldTimers.fill(0);
+            currentBarHeights.fill(0);
+            agcRefDb = -24;
+            lastVisTime = 0;
+        }
+
+        function buildVisualizerFilterbank(sampleRate, fftSize) {
+            const key = `${sampleRate}:${fftSize}`;
+            if (cachedFilterKey === key && bandFilters.length === VIS_BAR_COUNT) {
+                return bandFilters;
+            }
+
+            const binCount = fftSize / 2;
+            const binHz = sampleRate / fftSize;
+            const maxFreq = Math.min(VIS_MAX_FREQ, sampleRate * 0.45);
+            const logMin = Math.log(VIS_MIN_FREQ);
+            const logMax = Math.log(Math.max(VIS_MIN_FREQ * 2, maxFreq));
+
+            const edgeFreqs = [];
+            for (let k = 0; k <= VIS_BAR_COUNT + 1; k++) {
+                edgeFreqs.push(Math.exp(logMin + (k / (VIS_BAR_COUNT + 1)) * (logMax - logMin)));
+            }
+
+            const filters = [];
+            for (let i = 0; i < VIS_BAR_COUNT; i++) {
+                const fLow = edgeFreqs[i];
+                const fCenter = edgeFreqs[i + 1];
+                const fHigh = edgeFreqs[i + 2];
+                const bins = [];
+
+                if ((fHigh - fLow) / binHz < 2.5) {
+                    const centerBin = Math.max(1, Math.min(binCount - 1.001, fCenter / binHz));
+                    const b0 = Math.floor(centerBin);
+                    const b1 = Math.min(binCount - 1, b0 + 1);
+                    const frac = centerBin - b0;
+                    if (b0 === b1) {
+                        bins.push({ index: b0, weight: 1 });
+                    } else {
+                        bins.push({ index: b0, weight: 1 - frac });
+                        bins.push({ index: b1, weight: frac });
+                    }
+                } else {
+                    const startBin = Math.max(1, Math.ceil(fLow / binHz));
+                    const endBin = Math.min(binCount - 1, Math.floor(fHigh / binHz));
+                    let wSum = 0;
+                    for (let b = startBin; b <= endBin; b++) {
+                        const freq = b * binHz;
+                        const w = freq <= fCenter
+                            ? (freq - fLow) / (fCenter - fLow)
+                            : (fHigh - freq) / (fHigh - fCenter);
+                        if (w > 0) {
+                            bins.push({ index: b, weight: w });
+                            wSum += w;
+                        }
+                    }
+                    if (wSum > 0) {
+                        for (let k = 0; k < bins.length; k++) {
+                            bins[k].weight /= wSum;
+                        }
+                    } else {
+                        const centerBin = Math.max(1, Math.min(binCount - 1, Math.round(fCenter / binHz)));
+                        bins.push({ index: centerBin, weight: 1 });
+                    }
+                }
+
+                // Pink-noise / high-frequency rolloff compensation relative to 300 Hz
+                const tiltDb = Math.max(-2, Math.min(12, Math.log2(fCenter / 300) * 2.2));
+                filters.push({ centerFreq: fCenter, tiltDb, bins });
+            }
+
+            cachedFilterKey = key;
+            bandFilters = filters;
+            return filters;
         }
 
         function resizeVisualizerCanvas() {
@@ -523,7 +606,7 @@
 
         window.addEventListener('resize', resizeVisualizerCanvas);
 
-        function drawVisualizerFrame() {
+        function drawVisualizerFrame(now) {
             if (!isRealVisualizerActive) return;
 
             const canvas = document.getElementById('real-visualizer-canvas');
@@ -533,93 +616,144 @@
 
             resizeVisualizerCanvas();
 
+            const timestamp = (typeof now === 'number') ? now : performance.now();
+            const dt = lastVisTime ? Math.min(0.05, Math.max(0.001, (timestamp - lastVisTime) / 1000)) : (1 / 60);
+            lastVisTime = timestamp;
+
             const dpr = window.devicePixelRatio || 1;
             const width = canvas.width;
             const height = canvas.height;
 
             ctx.clearRect(0, 0, width, height);
 
-            let freqData = null;
+            let freqDbData = null;
+            let filters = null;
             let isAudioPlaying = false;
 
-            if (realAnalyser) {
+            if (realAnalyser && realAudioCtx) {
                 const bufferLength = realAnalyser.frequencyBinCount;
-                freqData = new Uint8Array(bufferLength);
-                realAnalyser.getByteFrequencyData(freqData);
+                if (!freqDbBuffer || freqDbBuffer.length !== bufferLength) {
+                    freqDbBuffer = new Float32Array(bufferLength);
+                }
+                realAnalyser.getFloatFrequencyData(freqDbBuffer);
+                freqDbData = freqDbBuffer;
+                filters = buildVisualizerFilterbank(realAudioCtx.sampleRate || 48000, realAnalyser.fftSize || 4096);
 
                 if (player && typeof player.getPlayerState === 'function') {
                     isAudioPlaying = (player.getPlayerState() === YT.PlayerState.PLAYING);
                 } else {
-                    let sum = 0;
-                    for (let i = 0; i < bufferLength; i++) sum += freqData[i];
-                    isAudioPlaying = sum > 10;
+                    for (let i = 1; i < bufferLength; i++) {
+                        if (freqDbData[i] > -85) {
+                            isAudioPlaying = true;
+                            break;
+                        }
+                    }
                 }
             }
 
             const barCount = VIS_BAR_COUNT;
-            const gap = 3 * dpr;
+            const gap = Math.max(1.5 * dpr, Math.min(3 * dpr, width * 0.015));
             const totalGap = gap * (barCount - 1);
-            const barWidth = Math.min(3 * dpr, Math.max(1 * dpr, (width - totalGap) / barCount));
+            const barWidth = Math.min(6 * dpr, Math.max(1.5 * dpr, (width - totalGap) / barCount));
+            const totalBarsWidth = barWidth * barCount + totalGap;
+            const startX = Math.max(0, (width - totalBarsWidth) / 2);
             const minHeight = Math.max(3 * dpr, height * 0.08);
             const maxHeight = height - 4 * dpr;
 
             const isSecret = document.body.classList.contains('secret-mode');
 
+            const bandDbs = new Array(barCount).fill(-110);
+            let frameMaxDb = -110;
+
+            if (freqDbData && filters && isAudioPlaying) {
+                for (let i = 0; i < barCount; i++) {
+                    const filter = filters[i];
+                    const bins = filter.bins;
+                    let weightedPower = 0;
+                    let maxBinDb = -110;
+
+                    for (let k = 0; k < bins.length; k++) {
+                        const rawDb = freqDbData[bins[k].index];
+                        const clampedDb = Number.isFinite(rawDb) ? Math.max(-110, Math.min(0, rawDb)) : -110;
+                        if (clampedDb > maxBinDb) maxBinDb = clampedDb;
+                        weightedPower += bins[k].weight * Math.pow(10, clampedDb * 0.1);
+                    }
+
+                    const rmsDb = 10 * Math.log10(Math.max(1e-11, weightedPower));
+                    // Blend RMS band energy with intra-band peak so narrow synth/hi-hat harmonics stay crisp
+                    const combinedDb = rmsDb * 0.78 + maxBinDb * 0.22;
+                    // Apply spectral tilt progressively only above noise floor (-78 dB)
+                    const signalPresence = Math.max(0, Math.min(1, (combinedDb + 78) / 20));
+                    const tiltedDb = combinedDb + filter.tiltDb * signalPresence;
+
+                    bandDbs[i] = tiltedDb;
+                    if (tiltedDb > frameMaxDb) frameMaxDb = tiltedDb;
+                }
+
+                // Slow-decay, fast-attack adaptive reference peak (preserves verse/chorus dynamics while adapting to volume)
+                if (frameMaxDb > -75) {
+                    const agcTau = (frameMaxDb > agcRefDb) ? 0.18 : 3.2;
+                    const agcAlpha = 1 - Math.exp(-dt / agcTau);
+                    agcRefDb += (frameMaxDb - agcRefDb) * agcAlpha;
+                    agcRefDb = Math.max(-52, Math.min(-6, agcRefDb));
+                }
+            }
+
+            const floorDb = Math.max(-72, agcRefDb - 38);
+            const dynamicSpan = Math.max(18, agcRefDb - floorDb);
+
+            let barFillStyle = 'rgba(255, 255, 255, 0.96)';
+            let peakFillStyle = 'rgba(255, 255, 255, 1.0)';
+            if (isSecret) {
+                const grad = ctx.createLinearGradient(0, height, 0, 0);
+                grad.addColorStop(0, 'rgba(0, 250, 167, 0.65)');
+                grad.addColorStop(1, 'rgba(255, 255, 255, 0.98)');
+                barFillStyle = grad;
+                peakFillStyle = '#00faa7';
+            }
+
             for (let i = 0; i < barCount; i++) {
                 let targetNorm = 0;
 
-                if (freqData && isAudioPlaying) {
-                    const range = binRanges[i] || [i, i + 1];
-                    const startBin = range[0];
-                    const endBin = range[1];
-
-                    let sum = 0;
-                    let maxVal = 0;
-                    for (let j = startBin; j < endBin; j++) {
-                        const val = freqData[j] || 0;
-                        sum += val;
-                        if (val > maxVal) maxVal = val;
+                if (freqDbData && isAudioPlaying && bandDbs[i] > floorDb) {
+                    let norm = (bandDbs[i] - floorDb) / dynamicSpan;
+                    // Soft-knee compression above 0.82 so peaks retain nuance instead of clipping flat
+                    if (norm > 0.82) {
+                        norm = 0.82 + 0.18 * Math.tanh((norm - 0.82) / 0.35);
                     }
-                    const avg = sum / (endBin - startBin);
-                    let rawEnergy = (avg * 0.7 + maxVal * 0.3);
-                    rawEnergy = Math.max(0, rawEnergy - 12);
-                    const trebleBoost = 1 + (i / barCount) * 0.6;
-                    let norm = (rawEnergy / 243) * trebleBoost;
-
-                    norm = Math.pow(norm, 1.3);
-
-                    targetNorm = Math.min(1, norm);
+                    targetNorm = Math.pow(Math.max(0, Math.min(1, norm)), 1.06);
                 }
 
-                const attack = (i < 2) ? 0.45 : 0.35;
-                const release = (i < 2) ? 0.12 : 0.15;
-
-                if (targetNorm > currentBarHeights[i]) {
-                    currentBarHeights[i] += (targetNorm - currentBarHeights[i]) * attack;
-                } else {
-                    currentBarHeights[i] += (targetNorm - currentBarHeights[i]) * release;
-                }
+                // Frame-rate independent attack/release smoothing
+                const attackTau = (i < 5) ? 0.024 : 0.032;
+                const releaseTau = (i < 5) ? 0.125 : 0.105;
+                const tau = (targetNorm > currentBarHeights[i]) ? attackTau : releaseTau;
+                const alpha = 1 - Math.exp(-dt / tau);
+                currentBarHeights[i] += (targetNorm - currentBarHeights[i]) * alpha;
 
                 if (currentBarHeights[i] < 0.001) currentBarHeights[i] = 0;
 
                 const barH = minHeight + currentBarHeights[i] * (maxHeight - minHeight);
-                const x = i * (barWidth + gap);
+                const x = startX + i * (barWidth + gap);
                 const y = height - barH;
 
-                // Peak Caps
+                // Peak Caps with brief hold + frame-rate independent gravity
                 if (barH >= peakHeights[i]) {
                     peakHeights[i] = barH;
-                    peakDropSpeeds[i] = 0.0;
+                    peakDropSpeeds[i] = 0;
+                    peakHoldTimers[i] = 0.12;
+                } else if (peakHoldTimers[i] > 0) {
+                    peakHoldTimers[i] -= dt;
                 } else {
-                    peakHeights[i] -= peakDropSpeeds[i];
-                    peakDropSpeeds[i] += 0.15 * dpr;
+                    peakDropSpeeds[i] += 220 * dpr * dt;
+                    peakHeights[i] -= peakDropSpeeds[i] * dt;
                     if (peakHeights[i] < minHeight) {
                         peakHeights[i] = minHeight;
                     }
                 }
 
                 ctx.save();
-                ctx.fillStyle = 'rgba(255, 255, 255, 1.0)';
+                ctx.fillStyle = barFillStyle;
 
                 const radius = Math.min(barWidth / 2, 2 * dpr);
                 ctx.beginPath();
@@ -641,7 +775,7 @@
                 const peakY = height - peakHeights[i];
                 const peakCapH = Math.max(2 * dpr, 2.5 * dpr);
                 ctx.save();
-                ctx.fillStyle = 'rgba(255, 255, 255, 1.0)';
+                ctx.fillStyle = peakFillStyle;
 
                 ctx.beginPath();
                 if (ctx.roundRect) {
@@ -701,8 +835,10 @@
                 }
 
                 realAnalyser = realAudioCtx.createAnalyser();
-                realAnalyser.fftSize = 2048; // Higher resolution for better frequency mapping
-                realAnalyser.smoothingTimeConstant = 0.8;
+                realAnalyser.fftSize = 4096; // High low-end frequency resolution (~11.7 Hz/bin at 48kHz)
+                realAnalyser.minDecibels = -95;
+                realAnalyser.maxDecibels = -15;
+                realAnalyser.smoothingTimeConstant = 0.45; // Balanced pre-smoothing; main attack/release is dt-normalized
 
                 realSourceNode = realAudioCtx.createMediaStreamSource(stream);
                 realSourceNode.connect(realAnalyser);
@@ -718,12 +854,13 @@
                     });
                 });
 
+                resetVisualizerState();
                 isRealVisualizerActive = true;
                 const visualizerEl = document.getElementById('visualizer');
                 if (visualizerEl) visualizerEl.classList.add('real-mode');
 
                 cancelAnimationFrame(realVisualizerRafId);
-                drawVisualizerFrame();
+                realVisualizerRafId = requestAnimationFrame(drawVisualizerFrame);
                 return true;
             } catch (err) {
                 console.warn('[RealVisualizer] Access cancelled or failed:', err);
@@ -737,6 +874,10 @@
 
         function disableRealAudioVisualizer() {
             isRealVisualizerActive = false;
+            resetVisualizerState();
+            freqDbBuffer = null;
+            cachedFilterKey = '';
+            bandFilters = [];
             if (realVisualizerRafId) {
                 cancelAnimationFrame(realVisualizerRafId);
                 realVisualizerRafId = null;
@@ -1051,10 +1192,15 @@
             npArtist.setAttribute('data-original-text', track.artist);
             npArtist.setAttribute('data-original-html', track.artist);
             npArtist.innerText = track.artist;
+            const npInstBadge = document.getElementById('np-inst-badge');
+            if (npInstBadge) {
+                npInstBadge.style.display = (track.inst === true) ? 'inline-flex' : 'none';
+            }
             updateNowPlayingMarquees();
             document.getElementById('menu-title').innerText = track.title;
             document.getElementById('menu-artist').innerText = track.artist;
             let infoParts = [];
+            if (track.inst === true) infoParts.push('Instrumental');
             if (activeConfig.showContext && track.context) infoParts.push(track.context);
             if (activeConfig.showDesc && track.desc) infoParts.push(track.desc);
             const infoText = infoParts.join(' • ');
@@ -1329,10 +1475,16 @@
             lyricsContainer.innerHTML = '';
 
             let renderLyricsData = [];
+            const hasLyrics = (typeof track.lyrics === 'string' && track.lyrics.trim().length > 0) ||
+                (Array.isArray(track.lyrics) && track.lyrics.length > 0);
 
-            if (typeof track.lyrics === 'string') {
+            if (track.inst === true && !hasLyrics) {
+                renderLyricsData = [
+                    "(Instrumental - No Lyrics)",
+                ];
+            } else if (typeof track.lyrics === 'string' && track.lyrics.trim().length > 0) {
                 renderLyricsData = track.lyrics.trim().split('\n').map(l => l.trim());
-            } else if (track.lyrics && track.lyrics.length > 0) {
+            } else if (Array.isArray(track.lyrics) && track.lyrics.length > 0) {
                 renderLyricsData = track.lyrics;
             } else {
                 renderLyricsData = [

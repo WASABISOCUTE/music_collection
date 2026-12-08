@@ -346,6 +346,9 @@ footer {
     margin-right: 12px;
     overflow: hidden;
     white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .track-date {
@@ -359,7 +362,21 @@ footer {
     font-weight: 600;
     display: inline-flex;
     max-width: 100%;
+    min-width: 0;
+    flex: 0 1 auto;
     align-items: center;
+}
+
+.badge-inst {
+    flex-shrink: 0;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.9);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.badge-inst i {
+    font-size: 10px;
 }
 
 .badge-text {
@@ -508,12 +525,27 @@ footer {
     overflow: hidden;
 }
 
+.np-artist-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    max-width: 100%;
+}
+
 .np-artist {
     font-size: 20px;
     color: var(--text-muted);
     max-width: 100%;
+    flex: 0 1 auto;
+    min-width: 0;
     white-space: nowrap;
     overflow: hidden;
+}
+
+.np-inst-badge {
+    font-size: 12px;
+    flex-shrink: 0;
 }
 
 @property --marquee-fade-ratio {
@@ -1293,6 +1325,11 @@ footer {
         font-size: 13px;
     }
 
+    .np-inst-badge {
+        font-size: 10px;
+        padding: 2px 6px;
+    }
+
     .btn-options {
         width: 34px;
         height: 34px;
@@ -1325,6 +1362,10 @@ footer {
     .visualizer {
         height: 28px;
         width: 70px;
+    }
+
+    .visualizer.real-mode {
+        width: 96px;
     }
 
     .player-controls {
