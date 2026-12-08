@@ -82,6 +82,13 @@
                             <span class="slider round"></span>
                         </label>
                     </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+                        <span style="font-size: 14px;">仅音频 / Listen Only</span>
+                        <label class="switch">
+                            <input type="checkbox" id="setting-listen-only">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
                     <div style="font-size: 13px; margin-top: 12px; color: var(--text-muted); font-weight: bold;">实验性功能
                         / Experimental</div>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
@@ -128,6 +135,12 @@
             <div class="np-left">
                 <div class="video-container">
                     <div id="youtube-player"></div>
+                    <div class="listen-only-cover-wrap" id="listen-only-cover-wrap" onclick="togglePlay()">
+                        <img src="" alt="Cover" class="listen-only-cover" id="listen-only-cover">
+                        <div class="listen-only-badge">
+                            <i class="fa-solid fa-headphones"></i> LISTEN ONLY
+                        </div>
+                    </div>
                 </div>
                 <div class="np-track-details">
                     <div>
@@ -418,6 +431,7 @@
         let currentTrackId = -1;
         let playerTimeout;
         let loopMode = 0; // 0: Stop After Current, 1: Sequence, 2: Loop One, 3: Loop All
+        let isListenOnly = (localStorage.getItem('setting-listen-only') === 'true');
 
         const savedVolumeSetting = localStorage.getItem('setting-volume');
         const initialVolume = savedVolumeSetting !== null ? Math.max(0, Math.min(100, parseInt(savedVolumeSetting, 10))) : 100;
@@ -451,8 +465,8 @@
         function initYouTubePlayer() {
             if (player || !(window.YT && window.YT.Player)) return;
             player = new YT.Player('youtube-player', {
-                height: '100%',
-                width: '100%',
+                height: isListenOnly ? '1' : '100%',
+                width: isListenOnly ? '1' : '100%',
                 videoId: '',
                 playerVars: {
                     'playsinline': 1,
@@ -911,6 +925,7 @@
 
         function onPlayerReady(event) {
             isPlayerReady = true;
+            applyListenOnlyMode(isListenOnly);
             if (player && typeof player.setVolume === 'function') {
                 const vol = parseInt(document.getElementById('volume-slider')?.value || initialVolume, 10);
                 player.setVolume(vol);
@@ -1185,6 +1200,9 @@
             }
             const coverUrl = `https://img.youtube.com/vi/${track.ytId}/hqdefault.jpg`;
             document.getElementById('np-bg').style.backgroundImage = `url(${coverUrl})`;
+            if (isListenOnly) {
+                updateListenOnlyCover(track.ytId);
+            }
             const npTitle = document.getElementById('np-title');
             npTitle.innerText = track.title;
             npTitle.setAttribute('data-original-html', track.title);
@@ -1378,9 +1396,60 @@
         const pronunciationInput = document.getElementById('setting-pronunciation');
         const translationInput = document.getElementById('setting-translation');
         const fullscreenInput = document.getElementById('setting-fullscreen');
+        const listenOnlyInput = document.getElementById('setting-listen-only');
 
         if (pronunciationInput) pronunciationInput.checked = savedPronunciation;
         if (translationInput) translationInput.checked = savedTranslation;
+        if (listenOnlyInput) listenOnlyInput.checked = isListenOnly;
+
+        function updateListenOnlyCover(ytId) {
+            const coverImg = document.getElementById('listen-only-cover');
+            if (!coverImg || !ytId) return;
+            const hqUrl = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+            const maxResUrl = `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg`;
+            coverImg.dataset.fallbackUrl = hqUrl;
+            coverImg.dataset.ytId = ytId;
+            coverImg.onload = function () {
+                if (this.dataset.ytId === ytId && this.src.includes('maxresdefault.jpg') && this.naturalWidth <= 120) {
+                    this.src = this.dataset.fallbackUrl;
+                }
+            };
+            coverImg.onerror = function () {
+                if (this.dataset.ytId === ytId && this.src !== this.dataset.fallbackUrl) {
+                    this.src = this.dataset.fallbackUrl;
+                }
+            };
+            coverImg.src = maxResUrl;
+        }
+
+        function applyListenOnlyMode(enabled) {
+            isListenOnly = Boolean(enabled);
+            document.body.classList.toggle('listen-only-mode', isListenOnly);
+
+            const iframe = (player && typeof player.getIframe === 'function') ? player.getIframe() : null;
+            if (iframe) {
+                if (isListenOnly) {
+                    iframe.setAttribute('width', '1');
+                    iframe.setAttribute('height', '1');
+                } else {
+                    iframe.setAttribute('width', '100%');
+                    iframe.setAttribute('height', '100%');
+                }
+            }
+
+            if (isListenOnly && currentTrackId >= 0 && activeTracks[currentTrackId]) {
+                updateListenOnlyCover(activeTracks[currentTrackId].ytId);
+            }
+        }
+
+        applyListenOnlyMode(isListenOnly);
+
+        if (listenOnlyInput) {
+            listenOnlyInput.addEventListener('change', (e) => {
+                localStorage.setItem('setting-listen-only', e.target.checked);
+                applyListenOnlyMode(e.target.checked);
+            });
+        }
 
         if (pronunciationInput) {
             pronunciationInput.addEventListener('change', (e) => {
