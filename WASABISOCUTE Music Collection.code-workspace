@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "../../WASABISOCUTE Music Collection"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "music_collection"
+	}
+}

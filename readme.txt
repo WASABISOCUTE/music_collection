@@ -1,0 +1,1 @@
+For YouTube Player Function, pls use VS Code liveserver Extension or GitHub website: wasabisocute.github.io/music_collection.html
