@@ -31,76 +31,72 @@
         </a>
         <div class="header-actions">
             <div class="tooltip-container" id="help-btn" onclick="toggleHelp(event)">
-                <i class="fa-solid fa-circle-question"></i> Help
+                <i class="fa-solid fa-circle-info"></i> Info
                 <div class="tooltip-popup" id="help-popup" onclick="event.stopPropagation()">
-                    <h4>问题排查 & 快捷键 <button class="close-btn" onclick="toggleHelp(event)"><i
+                    <h4>Info<button class="close-btn" onclick="toggleHelp(event)"><i
                                 class="fa-solid fa-xmark"></i></button></h4>
-                    <div style="font-size: 13px; margin-top: 8px;">1. 若视频未正常显示（黑屏），请尝试关闭标签页后重开<br>（Ctrl + W 后按 Ctrl +
-                        Shift + T）</div>
-                    <div style="font-size: 13px; margin-top: 8px;">2. 若播放器报错或无法播放，请切换到其他歌曲后重试，<br>若问题仍然存在，请尝试1.的解决方法
-                    </div>
-                    <div style="font-size: 13px; margin-top: 8px;">3. 若问题仍然存在，请联系：<a
+                    <div style="font-size: 13px; margin-top: 8px;">Contact: <a
                             href="mailto:wasabi9487@gmail.com">wasabi9487@gmail.com</a>
-                        或
+                        or
                         <a href="mailto:sa234508@foonyewsa.edu.my">sa234508@foonyewsa.edu.my</a>
                     </div>
                     <div
                         style="font-size: 13px; margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 8px;">
-                        <b>快捷键 / Shortcuts：</b><br>
-                        • <kbd>Space</kbd> 播放 / 暂停 (Play/Pause)<br>
-                        • <kbd>←</kbd> 上一首 (Previous)<br>
-                        • <kbd>→</kbd> 下一首 (Next)<br>
-                        • <kbd>↑</kbd> 调高音量 (Volume Up)<br>
-                        • <kbd>↓</kbd> 调低音量 (Volume Down)<br>
-                        • <kbd>ESC</kbd> 收起播放器 (Close Player)
+                        <b>Shortcuts：</b><br>
+                        • <kbd>Space</kbd> Play/Pause<br>
+                        • <kbd>←</kbd> Previous<br>
+                        • <kbd>→</kbd> Next<br>
+                        • <kbd>↑</kbd> Volume Up<br>
+                        • <kbd>↓</kbd> Volume Down<br>
+                        • <kbd>ESC</kbd> Close Player
                     </div>
                 </div>
             </div>
             <div class="tooltip-container" id="settings-btn" onclick="toggleSettings(event)">
                 <i class="fa-solid fa-gear"></i> Settings
                 <div class="tooltip-popup" id="settings-popup" onclick="event.stopPropagation()">
-                    <h4>设置 / Settings <button class="close-btn" onclick="toggleSettings(event)"><i
+                    <h4>Settings <button class="close-btn" onclick="toggleSettings(event)"><i
                                 class="fa-solid fa-xmark"></i></button></h4>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
-                        <span style="font-size: 14px;">歌词翻译 / Lyrics Translation</span>
+                        <span style="font-size: 14px;">Lyrics Translation</span>
                         <label class="switch">
                             <input type="checkbox" id="setting-translation" checked>
                             <span class="slider round"></span>
                         </label>
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
-                        <span style="font-size: 14px;">歌词发音 / Lyrics Pronunciation</span>
+                        <span style="font-size: 14px;">Lyrics Pronunciation</span>
                         <label class="switch">
                             <input type="checkbox" id="setting-pronunciation">
                             <span class="slider round"></span>
                         </label>
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
-                        <span style="font-size: 14px;">启用全屏 / Fullscreen</span>
+                        <span style="font-size: 14px;">Fullscreen</span>
                         <label class="switch">
                             <input type="checkbox" id="setting-fullscreen">
                             <span class="slider round"></span>
                         </label>
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
-                        <span style="font-size: 14px;">仅音频 / Listen Only</span>
+                        <span style="font-size: 14px;">Listen Only</span>
                         <label class="switch">
                             <input type="checkbox" id="setting-listen-only">
                             <span class="slider round"></span>
                         </label>
                     </div>
-                    <div style="font-size: 13px; margin-top: 12px; color: var(--text-muted); font-weight: bold;">实验性功能
-                        / Experimental</div>
+                    <div style="font-size: 13px; margin-top: 12px; color: var(--text-muted); font-weight: bold;">
+                        Experimental</div>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
-                        <span style="font-size: 14px;">真实音频可视化 / Real Audio Visualizer</span>
+                        <span style="font-size: 14px;">Real Audio Visualizer</span>
                         <label class="switch">
                             <input type="checkbox" id="setting-real-visualizer">
                             <span class="slider round"></span>
                         </label>
                     </div>
                     <div class="setting-tip">
-                        <i class="fa-solid fa-circle-info"></i> 启用真实频谱分析。开启时请在浏览器共享弹窗中选择<b>【此标签页 / This
-                            Tab】</b>并务必勾选<b>【同时共享标签页音频】</b>。
+                        <i class="fa-solid fa-circle-info"></i> Enable real-time spectrum analysis. To enable it, please
+                        select<b> [This Tab]</b> and be sure to check <b>[Also allow tab audio]</b>。
                     </div>
                 </div>
             </div>
@@ -283,7 +279,6 @@
         <div class="transition-laser-beam"></div>
     </div>
 
-    <!-- 优先加载数据文件与页面渲染逻辑 -->
     <script src="data.js"></script>
     <script src="data2.js"></script>
     <script>
@@ -809,7 +804,7 @@
 
             try {
                 if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
-                    alert('当前浏览器不支持屏幕/标签页音频捕获 (getDisplayMedia API)。\n请使用 Chrome / Edge / Firefox 等现代桌面浏览器。');
+                    alert('The current browser does not support screen/tab audio capture (getDisplayMedia API).\nPlease use a modern desktop browser such as Chrome, Edge, or Firefox.');
                     return false;
                 }
 
@@ -830,7 +825,7 @@
                 const audioTracks = stream.getAudioTracks();
                 if (!audioTracks || audioTracks.length === 0) {
                     stream.getTracks().forEach(t => t.stop());
-                    alert('【未检测到音频轨道】\n请重新开启开关，并在浏览器共享弹窗中确保选择【此标签页】并勾选【同时共享标签页音频】(Share tab audio)。');
+                    alert('[No audio track detected]\nPlease turn the switch back on and make sure to select [This tab] and check [Also allow tab audio] in the browser sharing pop-up window.');
                     const settingCheckbox = document.getElementById('setting-real-visualizer');
                     if (settingCheckbox) settingCheckbox.checked = false;
                     localStorage.setItem('setting-real-visualizer', 'false');
@@ -1647,15 +1642,15 @@
                 if (!hasPronunciation) {
                     togglePronBtn.style.opacity = '0.3';
                     togglePronBtn.style.color = 'rgba(255,255,255,0.3)';
-                    togglePronBtn.title = '暂无歌词发音 / No Pronunciation Available';
+                    togglePronBtn.title = 'No Pronunciation Available';
                 } else if (showPronunciation) {
                     togglePronBtn.style.opacity = '1';
                     togglePronBtn.style.color = '#fff';
-                    togglePronBtn.title = '关闭歌词发音 / Turn Off Pronunciation';
+                    togglePronBtn.title = 'Turn Off Pronunciation';
                 } else {
                     togglePronBtn.style.opacity = '0.4';
                     togglePronBtn.style.color = 'rgba(255,255,255,0.5)';
-                    togglePronBtn.title = '开启歌词发音 / Turn On Pronunciation';
+                    togglePronBtn.title = 'Turn On Pronunciation';
                 }
             }
 

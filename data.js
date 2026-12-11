@@ -15390,6 +15390,44 @@ yare ugou no shuu wa herahera warau bakari`,
     },
     {
         chapter: 4,
+        title: '悔_', artist: 'Essbee',
+        context: 'Game - Rotaeno', desc: 'Rotaeno 2023 Song Contest Finale',
+        date: 'OCT 2026', ytId: 'x5dcRSVCWPE', start: 0,
+        lyrics: `[00:02.91]失くして絡めて
+[00:08.53]混ざりあい流れる
+[00:12.51]涙の意味も知らず
+[00:18.35]いまだ握りしめてる
+[00:23.86]
+[01:05.59]離れたものは刻まれ
+[01:10.01]妄想はいつか終わる
+[01:14.67]過去すらなれなかった夢を
+[01:19.01]見ないふりして吐き出した未来
+[01:26.17]
+[01:35.59]美しく透明なアオは
+[01:40.20]見えなくなっても輝く
+[01:44.37]無情な旋律
+[01:46.31]それは選ばれた
+[01:49.75]たった一つ偽りの道なり
+[01:55.87]
+`,
+        lyrics_rom: `nakushite karamete
+mazarai nagareru
+namida no imimo shiraz
+imada nigirishimeteru
+
+hanareta monowa kizamare
+moosoo and itsuka owaru
+kakosura narenakatta yumeo
+minai furishite hakidashita mirai
+
+utsukushiku toomeina aowa
+mienakunattemo kagayaku
+mujoona senritsu
+sorewa erabaretta
+thatta hitotsu itsuwari no michinari`
+    },
+    {
+        chapter: 4,
         title: '魔法少女ノメドレー裁判', artist: '유성',
         context: '', desc: '',
         date: 'NOV 2026', ytId: 'OiG664TTDI8', start: 0,
@@ -15565,6 +15603,90 @@ yare ugou no shuu wa herahera warau bakari`,
 ハン ジメント
 プリズジーン
 イビル ジヨ`,
+        lyrics_cn: `死亡
+与判决
+囚犯
+与魔女
+我被引导至的地方
+是一场在黑暗牢狱中进行的审判
+鸣响的法槌，以及对生命的亵渎
+法庭俨然成为了一场惨剧
+
+祈祷 祈祷
+少女的罪行
+
+祈祷 祈祷
+残酷的真相
+
+那地狱之门
+
+已然敞开
+要来了 要来了
+
+就是现在
+法之恶魔 法之恶魔
+于今夜降临
+生命的证明
+破碎并消散
+来吧
+今夜
+将迎来定罪
+忏悔之时已降临
+就此终结
+法之恶魔 法之恶魔
+于今夜降临
+生命最后的瞬间
+破碎并消散
+来吧
+今夜
+将迎来断罪
+无垢的果实离开了枝头
+你竟是如此恶劣的法之恶魔
+闭庭
+
+囚犯将会被处刑
+少女亦是灾厄
+慈悲什么的根本不存在
+审判已然失去希望
+
+这场审判已然疯狂
+
+要来了
+最后的时刻
+就是现在
+法之恶魔要来了
+今夜
+生命的证明
+破碎并消散
+来吧
+今夜
+将迎来断罪
+忏悔之时已降临
+就此终结
+法之恶魔啊
+法之恶魔啊
+生命最后的瞬间
+破碎并消散
+来吧
+今夜
+将迎来断罪
+无垢的果实离开了枝头
+(※此单词存在伦理上的问题而不进行翻译)
+(Ha　lalala…)
+来吧
+今夜
+就是断罪之夜
+无垢的果实离开了枝头
+你竟是如此恶劣的法之恶魔
+闭庭吧！
+法之恶魔啊。最差劲的(※此单词存在伦理上的问题而不进行翻译)
+已然彻底终结
+
+死亡
+与判决
+囚犯
+最后是魔女`,
+        trans_source_cn: `WASABISOCUTE`
     },
     {
         chapter: 4,
@@ -15832,10 +15954,68 @@ nAng hArLie son' nEYar`,
     },
     {
         chapter: 4,
+        title: 'Kei-Plne Co-Jundic', artist: '天音',
+        context: '魔法少女ノ魔女裁判', desc: '',
+        date: 'NOV 2026', ytId: 'ZVae7U12XMM', start: 0,
+        inst: true,
+    },
+    {
+        chapter: 4,
         title: 'rAwTell Owk...', artist: '近藤佑輔',
         context: '魔法少女ノ魔女裁判', desc: '⚖審問開始⚖',
         date: 'NOV 2026', ytId: 'iXjR91FkiI4', start: 0,
         inst: true,
+        lyrics: `pray・lee pris' jeen
+        pray・lee pris' jeen
+        pray・lee pris' jeen
+        pray・lee pris' jeen
+        pray・lee pris' jeen
+        pray・lee pris' jeen
+        pray・lee pris' jeen
+        pray・lee pris' jeen
+
+        pray・lee pris' jeen
+        pray・lee pris' jeen
+        pray・lee pris' jeen
+        pray・lee pris' jeen
+        pray・lee pris' jeen
+        pray・lee pris' jeen
+        pray・lee pris' jeen
+        pray・lee pris' jeen`,
+        lyrics_rom: `プレイリ プリズジーン
+        プレイリ プリズジーン
+        プレイリ プリズジーン
+        プレイリ プリズジーン
+        プレイリ プリズジーン
+        プレイリ プリズジーン
+        プレイリ プリズジーン
+        プレイリ プリズジーン
+        
+        プレイリ プリズジーン
+        プレイリ プリズジーン
+        プレイリ プリズジーン
+        プレイリ プリズジーン
+        プレイリ プリズジーン
+        プレイリ プリズジーン
+        プレイリ プリズジーン
+        プレイリ プリズジーン`,
+        lyrics_cn: `祈祷的囚徒
+        祈祷的囚徒
+        祈祷的囚徒
+        祈祷的囚徒
+        祈祷的囚徒
+        祈祷的囚徒
+        祈祷的囚徒
+        祈祷的囚徒
+
+        祈祷的囚徒
+        祈祷的囚徒
+        祈祷的囚徒
+        祈祷的囚徒
+        祈祷的囚徒
+        祈祷的囚徒
+        祈祷的囚徒
+        祈祷的囚徒`
     },
     {
         chapter: 4,
@@ -15957,6 +16137,53 @@ tsugi wa tadaseru`
     },
     {
         chapter: 4,
+        title: '救いを求めるヒトの詩', artist: '岩口和暖',
+        context: '魔法少女ノ魔女裁判', desc: '',
+        date: 'NOV 2026', ytId: 'l3v9g3x7mUU', start: 0,
+        lyrics: `
+        救うだけ
+正しさにかけて
+
+時をかすめて
+
+剥がれ落ちていく
+羽根と暮れの声
+褪せた空を満たしてゆく
+飾らないモノで
+何故かこぼれていく
+汗のようなソレ
+雨と誤魔化す以外は
+今は辛すぎる
+今は辛すぎる
+
+独りでいたい時にも
+重ねた影に救われて
+はじいた色のほつれが
+混ざりあって笑いあった
+
+閉じた星で廻る暖かさが縁
+開けた時へ堕ちた
+冷めた声
+
+何故かこぼれていく
+汗のようなソレ
+雨と誤魔化す以外は
+今は辛すぎる
+今は辛すぎる
+
+あの咲けた喉の痛み
+絡む鎖のようで
+過ちを消し去るのが
+ただ私らしい
+何故かこぼれていく
+汗のようなソレ
+雨と誤魔化す以外は
+今は辛すぎる
+今は辛すぎる
+`
+    },
+    {
+        chapter: 4,
         title: '栀忆', artist: '林祖荀/沈文申/林恩/黄佳仪',
         context: '宽柔中学至达城分校第二届高中毕业典礼', desc: '',
         date: 'NOV 2026', ytId: 'KEVlOggxl30', start: 0,
@@ -16001,4 +16228,32 @@ tsugi wa tadaseru`
 [03:28.89]
 [03:31.91]这是属于我们的青春`,
     },
+    {
+        chapter: 4,
+        title: 'Metamorphopsia -顕-', artist: 'zippy',
+        context: '魔法少女ノ因習村', desc: '',
+        date: 'NOV 2026', ytId: '5g9Zbqy3imE', start: 0,
+        inst: true,
+    },
+    {
+        chapter: 4,
+        title: 'BLACK MASS', artist: 'Aiobahn + 81',
+        context: 'Pukey Goddess Shot Trick', desc: '',
+        date: 'DEC 2026', ytId: 's2AcyfoAjDU', start: 0,
+        inst: true,
+    },
+    {
+        chapter: 4,
+        title: 'OMEN', artist: 'Aiobahn + 81',
+        context: 'Pukey Goddess Shot Trick', desc: '',
+        date: 'DEC 2026', ytId: 'Mw93iJEip24', start: 0,
+        inst: true,
+    },
+    {
+        chapter: 4,
+        title: 'Little Nightmares II (Main Theme)', artist: 'Tobias Lilja',
+        context: 'Little Nightmares II', desc: '',
+        date: 'DEC 2026', ytId: 'D8HX2UlESso', start: 0,
+        inst: true,
+    }
 ];
